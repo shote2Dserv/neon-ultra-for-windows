@@ -91,7 +91,7 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #020205; f
 #menuOverlay .menu-strip > div .btn { flex: 0 0 auto; }
 
 /* ===== NEON ULTRA WINTER EVENT 5.16 ===== */
-body::before{content:"";display:none;position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:2;padding:6px 13px;border:1px solid #9deaff99;border-radius:20px;background:linear-gradient(100deg,#071b35dd,#123d59dd,#071b35dd);color:#e8fbff;font-size:10px;font-weight:900;letter-spacing:2px;text-shadow:0 0 9px #8eeaff;box-shadow:0 0 16px #59d9ff55;pointer-events:none;white-space:nowrap}
+body::before{content:"❄ ЗИМНИЙ ИВЕНТ · 5.16 ❄";position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:40;padding:6px 13px;border:1px solid #9deaff99;border-radius:20px;background:linear-gradient(100deg,#071b35dd,#123d59dd,#071b35dd);color:#e8fbff;font-size:10px;font-weight:900;letter-spacing:2px;text-shadow:0 0 9px #8eeaff;box-shadow:0 0 16px #59d9ff55;pointer-events:none;white-space:nowrap}
 .overlay{background:radial-gradient(ellipse at 50% 12%,rgba(28,92,135,.28),transparent 58%),rgba(2,8,20,.96);border-top:1px solid #9deaff22}
 .overlay h1{color:#b9f4ff;text-shadow:0 0 9px #61dfff,0 0 24px #168dce}
 .overlay h2{color:#d5f6ff;text-shadow:0 0 10px #57cfff}
@@ -106,7 +106,7 @@ body::before{content:"";display:none;position:fixed;top:8px;left:50%;transform:t
 #fireBtn{border-color:#ff536d;color:#ff9cab;background:rgba(255,60,90,.16);box-shadow:0 0 16px #ff536d66}
 #swapBtn{border-color:#b9efff;color:#d9f9ff;background:rgba(100,205,255,.16)}
 #pauseBtn{border-color:#8deaff;color:#d9f9ff;background:rgba(30,120,170,.2)}
-#winterSnow{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:.16}
+#winterSnow{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:.55}
 @media(max-width:600px){body::before{top:5px;font-size:9px;padding:5px 10px;letter-spacing:1.4px}.overlay h1{font-size:30px}}
 
 #spectatorOverlay{gap:12px;background:rgba(2,8,20,.94)}
@@ -144,15 +144,13 @@ body::before{content:"";display:none;position:fixed;top:8px;left:50%;transform:t
   flex:0 0 220px;min-width:220px;border:1px solid #67dfff55;border-radius:10px;padding:10px;
 }
 #frostRaidOverlay{
-  position:fixed;inset:0;width:100%;height:100%;min-height:0;box-sizing:border-box;
-  justify-content:flex-start;align-content:stretch;align-items:center;gap:8px;
-  padding:clamp(12px,3vh,28px) 12px 12px;overflow:hidden;touch-action:pan-x pan-y;
-  z-index:120;background:radial-gradient(ellipse at 50% 10%,rgba(28,92,135,.22),transparent 58%),rgba(2,8,20,.97);
+  justify-content:flex-start;align-content:flex-start;gap:8px;padding:52px 12px 12px;
+  overflow:hidden;touch-action:pan-x pan-y;
 }
 #frostRaidOverlay>h1,#frostRaidOverlay>h2{flex:0 0 100%;margin:0;text-align:center;}
 .raid-horizontal-panels{
   display:flex;flex-direction:row;flex-wrap:nowrap;align-items:stretch;gap:12px;
-  width:100%;max-width:100%;min-height:0;height:100%;flex:1 1 0;overflow-x:auto;overflow-y:hidden;
+  width:100%;max-width:100%;min-height:0;flex:1 1 auto;overflow-x:auto;overflow-y:hidden;
   padding:6px 2px 12px;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
   scroll-snap-type:x mandatory;touch-action:pan-x;
 }
@@ -172,168 +170,18 @@ body::before{content:"";display:none;position:fixed;top:8px;left:50%;transform:t
 .raid-actions{display:flex;flex:0 0 100%;justify-content:center;gap:10px;flex-wrap:wrap;}
 .raid-actions .btn{margin:0;min-width:145px;}
 @media(max-width:600px){
- html,body{width:100%;height:100%;overflow:hidden;}
  .overlay:not(#menuOverlay):not(#frostRaidOverlay):not(#authOverlay){padding:12px 8px;gap:5px;}
  .overlay:not(#menuOverlay):not(#frostRaidOverlay)>h1{font-size:25px;}
  .overlay:not(#menuOverlay):not(#frostRaidOverlay):not(#authOverlay)>.btn{font-size:12px;padding:10px 12px;}
- #frostRaidOverlay{padding:14px 8px 10px;gap:6px;}
- #frostRaidOverlay>h1{font-size:clamp(22px,6vw,30px);line-height:1.1;}
- #frostRaidOverlay>h2{font-size:12px;margin:0;}
- .raid-panel{flex:0 0 min(82vw,370px);min-width:min(82vw,370px);padding:10px;}
- .raid-horizontal-panels{flex:1 1 0;min-height:0;}
- #raidMessage{font-size:12px;line-height:1.25;}
- .raid-actions{gap:7px;}
- .raid-actions .btn{min-width:125px;padding:10px 12px;font-size:12px;}
+ #frostRaidOverlay{padding-top:48px;}
+ .raid-panel{flex-basis:84vw;min-width:84vw;}
+ .raid-horizontal-panels{flex:1 1 0;}
 }
-
-/* FROST RAID: viewport-safe layout fix (Android / HTML-to-APK) */
-#frostRaidOverlay.show{
-  display:grid;
-  grid-template-columns:minmax(0,1fr);
-  grid-template-rows:auto auto minmax(0,1fr) auto;
-  align-content:stretch;
-  justify-items:stretch;
-  justify-content:stretch;
-  align-items:stretch;
-  height:100vh;
-  height:100dvh;
-  min-height:0;
-  padding-top:max(10px, env(safe-area-inset-top));
-  padding-bottom:max(10px, env(safe-area-inset-bottom));
-  overflow:hidden;
-}
-#frostRaidOverlay>h1,
-#frostRaidOverlay>h2{
-  width:100%;
-  min-width:0;
-  flex:none;
-}
-#frostRaidOverlay .raid-horizontal-panels{
-  width:100%;
-  height:auto;
-  min-height:0;
-  max-height:100%;
-  flex:none;
-  align-self:stretch;
-}
-#frostRaidOverlay .raid-panel{
-  min-height:0;
-  max-height:100%;
-}
-#frostRaidOverlay #raidMessage{align-self:center;}
-#frostRaidOverlay .raid-actions{
-  width:100%;
-  align-self:end;
-  padding-bottom:2px;
-}
-@media(max-width:600px){
-  #frostRaidOverlay.show{
-    padding-left:8px;
-    padding-right:8px;
-    row-gap:6px;
-  }
-  #frostRaidOverlay .raid-horizontal-panels{
-    min-height:0;
-    overflow-y:hidden;
-  }
-}
-
-
-
-/* NEON ULTRA — единый горизонтальный интерфейс всех меню (mobile + desktop) */
-.overlay:not(#frostRaidOverlay){
-  flex-direction:row !important;
-  flex-wrap:wrap !important;
-  align-content:center;
-  justify-content:center;
-  align-items:center;
-  gap:8px;
-  overflow-x:hidden;
-  overflow-y:auto;
-  padding:clamp(10px,2.5vw,24px);
-  touch-action:pan-x pan-y;
-}
-.overlay:not(#frostRaidOverlay)>h1,
-.overlay:not(#frostRaidOverlay)>h2{
-  flex:0 0 100% !important;
-  width:100%;
-  text-align:center;
-  margin:2px 0 5px;
-}
-.overlay:not(#frostRaidOverlay)>.btn{
-  flex:0 0 auto;
-  max-width:min(88vw,280px);
-  margin:3px;
-  padding:10px 15px;
-  font-size:clamp(11px,1.8vw,15px);
-}
-.overlay:not(#frostRaidOverlay)>input{
-  flex:0 1 220px;
-  width:auto;
-  min-width:125px;
-  max-width:min(42vw,260px);
-  margin:3px;
-}
-/* Все большие разделы — горизонтальные ленты карточек */
-#mainMenuStrip,#goldShopTabs,#weaponShopList,#goldShopList,#skinsList,#passList,
-#leaderboardList,#spectatorScoreboard,#esportsRanking,#esportsTournaments,
-#spectatorList,#inventoryList,#shopInventory,#crateList,#modeCards,#mapCards{
-  display:flex !important;
-  flex-direction:row !important;
-  flex-wrap:nowrap !important;
-  align-items:stretch;
-  gap:8px;
-  width:100%;
-  max-width:100%;
-  overflow-x:auto !important;
-  overflow-y:hidden !important;
-  padding:7px 5px 12px;
-  -webkit-overflow-scrolling:touch;
-  overscroll-behavior-x:contain;
-  scroll-snap-type:x proximity;
-  touch-action:pan-x;
-}
-#weaponShopList>*,#goldShopList>*,#skinsList>*,#passList>*,
-#leaderboardList>*,#spectatorScoreboard>*,#esportsRanking>*,#esportsTournaments>*,
-#spectatorList>*,#inventoryList>*,#shopInventory>*,#crateList>*,#modeCards>*,#mapCards>*{
-  flex:0 0 min(78vw,320px);
-  min-width:min(78vw,320px);
-  max-width: min(88vw,360px);
-  scroll-snap-align:start;
-}
-#goldShopTabs{flex:0 0 100%;max-height:68px;}
-#goldShopTabs>.btn{flex:0 0 auto;white-space:nowrap;margin:0;padding:9px 13px;font-size:12px;}
-#goldShopList{flex:0 1 100%;max-height:48vh;}
-#goldShopList>*{flex-basis:min(72vw,260px);min-width:min(72vw,260px);}
-/* Админ-консоль, чат и поля ввода также не складываются в вертикальную колонку */
-#consoleLog{flex:0 1 100%;width:100% !important;max-width:760px !important;height:clamp(110px,28vh,220px) !important;}
-#consoleInput{flex:1 1 220px !important;max-width:520px !important;}
-#promoInput{flex:0 1 280px !important;}
-#authOverlay{flex-direction:row !important;}
-#authOverlay>#authError{flex:0 0 100%;}
-/* Вложенные панели выбора и формы */
-#menuOverlay .menu-strip>div{margin:0 !important;}
-#classOverlay,#mapOverlay,#modeOverlay,#promoOverlay,#consoleOverlay,
-#metaOverlay,#esportsOverlay,#leaderboardOverlay,#skinsOverlay,#passOverlay,
-#goldShopOverlay,#weaponShopOverlay{
-  align-content:center;
-}
-@media(max-width:600px){
-  .overlay:not(#frostRaidOverlay){padding:10px 7px;gap:5px;}
-  .overlay:not(#frostRaidOverlay)>h1{font-size:clamp(22px,6vw,29px);}
-  .overlay:not(#frostRaidOverlay)>h2{font-size:12px;}
-  .overlay:not(#frostRaidOverlay)>.btn{font-size:11px;padding:9px 11px;max-width:88vw;}
-  .overlay:not(#frostRaidOverlay)>input{font-size:14px;min-width:110px;}
-  #goldShopList{max-height:42vh;}
-  #consoleLog{height:25vh !important;}
-}
-
-@media (pointer:fine){#fireBtn,#swapBtn,#stickBase,#stickKnob{display:none!important}}
 </style>
 </head>
 <body>
 <canvas id="game"></canvas>
-<canvas id="winterSnow" aria-hidden="true" style="z-index:1;pointer-events:none;"></canvas>
+<canvas id="winterSnow" aria-hidden="true"></canvas>
 <div id="fpsCounter">FPS: 60</div>
 
 <div class="overlay show" id="authOverlay">
@@ -348,7 +196,6 @@ body::before{content:"";display:none;position:fixed;top:8px;left:50%;transform:t
 
 <div class="overlay" id="menuOverlay">
   <h1 id="welcomeText">ГЛАВНОЕ МЕНЮ</h1>
-<div id="goldBalance" style="color:#ffd700;font-weight:900;text-shadow:0 0 12px #ffd700;text-align:center;margin:4px 0 10px;">🪙 GOLD: 0</div>
   <div class="menu-strip" id="mainMenuStrip">
   <button class="btn gold" id="singlePlayerBtn">ОДИНОЧНАЯ ИГРА</button>
   <button class="btn" id="frostRaidOpenBtn" style="border-color:#75eaff;color:#b9f4ff;">❄ FROST RAID</button>
@@ -359,7 +206,6 @@ body::before{content:"";display:none;position:fixed;top:8px;left:50%;transform:t
   </div>
   <button class="btn" id="metaBtn" style="border-color: #aa00ff; color: #aa00ff; margin-top:10px;">ПРОКАЧКА (💎)</button>
   <button class="btn" id="weaponShopBtn" style="border-color:#00ffff;color:#00ffff;margin-top:5px;">ОРУЖЕЙНАЯ (💎)</button>
-  <button class="btn gold" id="goldShopBtn" style="border-color:#ffd700;color:#ffd700;margin-top:5px;">🪙 GOLD STORE</button>
   <button class="btn" id="modeSelectBtn" style="border-color:#ff0055;color:#ff5577;">РЕЖИМЫ 6.0</button>
   <button class="btn" id="skinsBtn" style="border-color:#aa00ff;color:#dd88ff;">СКИНЫ И ОБЛИКИ</button>
   <button class="btn gold" id="battlePassBtn">БОЕВОЙ ПРОПУСК</button>
@@ -390,22 +236,9 @@ body::before{content:"";display:none;position:fixed;top:8px;left:50%;transform:t
   <button class="btn gold" id="closeWeaponShopBtn">НАЗАД</button>
 </div>
 
-
-<div class="overlay" id="goldShopOverlay" style="z-index:120;justify-content:flex-start;overflow-y:auto;padding-top:18px;">
-  <h1 style="color:#ffd700;text-shadow:0 0 15px #ffd700;">NEON ULTRA GOLD STORE</h1>
-  <div id="goldShopBalance" style="color:#ffd700;font-weight:900;font-size:20px;margin:4px 0 12px;">🪙 GOLD: 0</div>
-  <div id="goldShopTabs" style="display:flex;gap:6px;overflow-x:auto;width:100%;max-width:760px;padding:4px 2px;">
-    <button class="btn gold" data-gold-tab="all">ВСЁ</button><button class="btn" data-gold-tab="weapon_skin">ОРУЖИЕ</button><button class="btn" data-gold-tab="armor_skin">БРОНЯ</button><button class="btn" data-gold-tab="profile">ПРОФИЛЬ</button><button class="btn" data-gold-tab="title">ТИТУЛЫ</button><button class="btn" data-gold-tab="exclusive">ЭКСКЛЮЗИВЫ</button><button class="btn" data-gold-tab="crates">КОНТЕЙНЕРЫ</button><button class="btn" data-gold-tab="inventory">МОЙ ИНВЕНТАРЬ</button>
-  </div>
-  <div id="goldShopMessage" style="color:#9df7ff;min-height:22px;text-align:center;margin:5px;"></div>
-  <div id="goldShopList" style="width:100%;max-width:760px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:9px;padding:5px 2px 14px;"></div>
-  <button class="btn gold" id="goldShopCloseBtn" style="margin:8px 0 20px;">НАЗАД</button>
-</div>
-
 <div class="overlay" id="promoOverlay">
-  <h1>АКТИВАЦИЯ GOLD</h1>
-  <h2>Введи свой GOLD-промокод</h2>
-  <input id="promoInput" placeholder="Введи GOLD-код" style="text-transform:uppercase;">
+  <h1>ВВОД ПРОМОКОДА</h1>
+  <input id="promoInput" placeholder="Введи код (PROMO-XXXX)" style="text-transform:uppercase;">
   <button class="btn gold" id="activatePromoBtn">АКТИВИРОВАТЬ</button>
   <button class="btn" id="closePromoBtn" style="margin-top: 10px;">НАЗАД</button>
 </div>
@@ -561,7 +394,7 @@ const UI = {
   classTank: document.getElementById('classTank'), classAssault: document.getElementById('classAssault'), classSniper: document.getElementById('classSniper'), classBackBtn: document.getElementById('classBackBtn'),
   mapRuins: document.getElementById('mapRuins'), mapArena: document.getElementById('mapArena'), mapCave: document.getElementById('mapCave'), mapBackBtn: document.getElementById('mapBackBtn'),
   lobby: document.getElementById('lobbyOverlay'), lobbyCode: document.getElementById('lobbyCode'), lobbyPlayers: document.getElementById('lobbyPlayers'), startMatchBtn: document.getElementById('startMatchBtn'), leaveLobbyBtn: document.getElementById('leaveLobbyBtn'),
-  goldShopBtn: document.getElementById('goldShopBtn'), goldShopOverlay: document.getElementById('goldShopOverlay'), goldShopBalance: document.getElementById('goldShopBalance'), goldShopList: document.getElementById('goldShopList'), goldShopMessage: document.getElementById('goldShopMessage'), goldShopCloseBtn: document.getElementById('goldShopCloseBtn'), weaponShopBtn: document.getElementById('weaponShopBtn'), weaponShopOverlay: document.getElementById('weaponShopOverlay'), weaponShopBalance: document.getElementById('weaponShopBalance'), weaponShopList: document.getElementById('weaponShopList'), closeWeaponShopBtn: document.getElementById('closeWeaponShopBtn'),
+  weaponShopBtn: document.getElementById('weaponShopBtn'), weaponShopOverlay: document.getElementById('weaponShopOverlay'), weaponShopBalance: document.getElementById('weaponShopBalance'), weaponShopList: document.getElementById('weaponShopList'), closeWeaponShopBtn: document.getElementById('closeWeaponShopBtn'),
   metaBtn: document.getElementById('metaBtn'), metaOverlay: document.getElementById('metaOverlay'), metaCrystals: document.getElementById('metaCrystals'), buyHpBtn: document.getElementById('buyHpBtn'), buyDmgBtn: document.getElementById('buyDmgBtn'), closeMetaBtn: document.getElementById('closeMetaBtn'),
   promoBtn: document.getElementById('promoBtn'), promoOverlay: document.getElementById('promoOverlay'), promoInput: document.getElementById('promoInput'), activatePromoBtn: document.getElementById('activatePromoBtn'), closePromoBtn: document.getElementById('closePromoBtn'),
   pauseBtn: document.getElementById('pauseBtn'), pauseOverlay: document.getElementById('pauseOverlay'), resumeBtn: document.getElementById('resumeBtn'), exitToMenuBtn: document.getElementById('exitToMenuBtn'),
@@ -587,22 +420,7 @@ const WEAPONS = {
   minigun: { name:'Миниган', icon:'🔥', color:'#ffaa00', damage:4, fireRate:0.04, bulletSpeed:800, spread:0.25, count:1, pierce:0, size:2, price:50 },
   plasmacutter: { name:'Плазморез', icon:'🟣', color:'#aa00ff', damage:12, fireRate:0.6, bulletSpeed:900, spread:0.2, count:4, pierce:1, size:3, price:40 },
   ioncannon: { name:'ION CANNON', icon:'💠', color:'#00eaff', damage:95, fireRate:1.35, bulletSpeed:1250, spread:0.005, count:1, pierce:5, size:9, price:1600 },
-  voidreaper: { name:'VOID REAPER', icon:'🌌', color:'#ff00ff', damage:145, fireRate:1.65, bulletSpeed:1000, spread:0.025, count:2, pierce:8, size:11, price:2200 },
-  arcpulse:{name:'ARC PULSE',icon:'⚡',color:'#53e7ff',damage:18,fireRate:0.32,bulletSpeed:850,spread:0.02,count:1,pierce:1,size:4,price:420},
-  novaburst:{name:'NOVA BURST',icon:'🌟',color:'#ffb347',damage:14,fireRate:0.8,bulletSpeed:650,spread:0.16,count:3,pierce:0,size:5,price:560},
-  cryowave:{name:'CRYO WAVE',icon:'❄️',color:'#8cecff',damage:11,fireRate:0.55,bulletSpeed:520,spread:0.12,count:2,pierce:1,size:6,price:620},
-  prismray:{name:'PRISM RAY',icon:'💎',color:'#d6a5ff',damage:22,fireRate:0.42,bulletSpeed:1200,spread:0,count:1,pierce:2,size:4,price:740},
-  sunflare:{name:'SUN FLARE',icon:'☀️',color:'#ffdf4d',damage:26,fireRate:0.9,bulletSpeed:700,spread:0.04,count:1,pierce:0,size:8,price:880},
-  shadowbyte:{name:'SHADOW BYTE',icon:'🖤',color:'#a58bff',damage:20,fireRate:0.22,bulletSpeed:760,spread:0.08,count:1,pierce:0,size:3,price:960},
-  stormcall:{name:'STORM CALL',icon:'🌩️',color:'#7ad7ff',damage:17,fireRate:0.48,bulletSpeed:900,spread:0.05,count:2,pierce:1,size:4,price:1080},
-  echoblaster:{name:'ECHO BLASTER',icon:'🔊',color:'#7dffcf',damage:16,fireRate:0.38,bulletSpeed:620,spread:0.1,count:3,pierce:0,size:5,price:1160},
-  starfall:{name:'STARFALL',icon:'☄️',color:'#ff9fbd',damage:32,fireRate:1.05,bulletSpeed:560,spread:0.03,count:1,pierce:1,size:9,price:1280},
-  fluxdriver:{name:'FLUX DRIVER',icon:'🧲',color:'#9bffef',damage:24,fireRate:0.62,bulletSpeed:780,spread:0.02,count:1,pierce:2,size:6,price:1380},
-  auroracore:{name:'AURORA CORE',icon:'🌈',color:'#b8a2ff',damage:19,fireRate:0.18,bulletSpeed:820,spread:0.11,count:1,pierce:0,size:3,price:1480},
-  meteorix:{name:'METEORIX',icon:'🪐',color:'#ff9466',damage:38,fireRate:1.2,bulletSpeed:500,spread:0.02,count:1,pierce:0,size:10,price:1720},
-  quantumarc:{name:'QUANTUM ARC',icon:'🌀',color:'#70a7ff',damage:29,fireRate:0.7,bulletSpeed:1050,spread:0.01,count:1,pierce:3,size:6,price:1950},
-  ghostprotocol:{name:'NC-Ø GHOST PROTOCOL',icon:'👁️',color:'#00ffe1',damage:34,fireRate:0.5,bulletSpeed:980,spread:0.015,count:1,pierce:2,size:7,price:0},
-  lumenrift:{name:'LUMEN RIFT',icon:'✨',color:'#f4a8ff',damage:27,fireRate:0.58,bulletSpeed:930,spread:0.02,count:1,pierce:2,size:6,price:1850}
+  voidreaper: { name:'VOID REAPER', icon:'🌌', color:'#ff00ff', damage:145, fireRate:1.65, bulletSpeed:1000, spread:0.025, count:2, pierce:8, size:11, price:2200 }
 };
 
 const G = { state:'auth', player:null, opponent:null, enemies:[], bullets:[], enemyBullets:[], particles:[], drops:[], coins:[], floatTexts:[], wave:0, waveActive:false, spawnQueue:[], spawnTimer:0, score:0, coinsTotal:0, shake:0, time:0, lastTime:0, loopStarted:false, isImba: false };
@@ -628,8 +446,7 @@ function isPositionFree(x, y, radius) {
 }
 
 let authToken = localStorage.getItem('neon_token');
-let myUser = null;
-function refreshGoldBalance(value){const n=Number(value??myUser?.gold??0)||0;const el=document.getElementById('goldBalance');if(el)el.textContent='🪙 GOLD: '+n;if(myUser)myUser.gold=n;} let socket = null; let myRoomId = null; let isMultiplayer = false;
+let myUser = null; let socket = null; let myRoomId = null; let isMultiplayer = false;
 let settings = { graphics: localStorage.getItem('neon_graphics') || 'medium', sound: true, leftStick: true };
 let selectedClass = 'assault'; let selectedMap = 'ruins';
 
@@ -643,7 +460,7 @@ async function handleAuth(isRegister) {
   if (!username || !password) return; UI.authError.textContent = 'Загрузка...';
   const result = await apiCall(isRegister ? '/api/register' : '/api/login', { username, password });
   if (result.error) { UI.authError.textContent = result.error; return; }
-  localStorage.setItem('neon_token', result.token); authToken = result.token; myUser = result; refreshGoldBalance(result.gold);
+  localStorage.setItem('neon_token', result.token); authToken = result.token; myUser = result;
   connectSocket(); UI.auth.classList.remove('show'); UI.menu.classList.add('show'); UI.welcome.textContent = 'Привет, ' + result.username + '!';
   if (myUser.role === 'creator' || myUser.role === 'admin') { UI.imbaBtn.style.display = 'block'; UI.consoleBtn.style.display = 'block'; } else { UI.imbaBtn.style.display = 'none'; UI.consoleBtn.style.display = 'none'; }
 }
@@ -654,7 +471,7 @@ async function checkAutoLogin() {
     const res = await fetch(SERVER_URL + '/api/me', { headers: { 'Authorization': 'Bearer ' + authToken } });
     const user = await res.json();
     if (user.error) { localStorage.removeItem('neon_token'); authToken = null; } 
-    else { myUser = user; refreshGoldBalance(user.gold); connectSocket(); UI.auth.classList.remove('show'); UI.menu.classList.add('show'); UI.welcome.textContent = 'Привет, ' + user.username + '!'; 
+    else { myUser = user; connectSocket(); UI.auth.classList.remove('show'); UI.menu.classList.add('show'); UI.welcome.textContent = 'Привет, ' + user.username + '!'; 
       if (myUser.role === 'creator' || myUser.role === 'admin') { UI.imbaBtn.style.display = 'block'; UI.consoleBtn.style.display = 'block'; } else { UI.imbaBtn.style.display = 'none'; UI.consoleBtn.style.display = 'none'; }
     }
   } catch (e) { console.log('Ошибка автовхода', e); }
@@ -748,22 +565,7 @@ const WEAPON_CATALOG = [
   {id:'minigun',name:'VOID MINIGUN',icon:'🌀',price:1000,desc:'Шквал быстрых снарядов'},
   {id:'plasmacutter',name:'PLASMA CUTTER X',icon:'🟣',price:1200,desc:'Четыре плазменных заряда'},
   {id:'ioncannon',name:'ION CANNON',icon:'💠',price:1600,desc:'Тяжёлый ионный снаряд'},
-  {id:'voidreaper',name:'VOID REAPER',icon:'🌌',price:2200,desc:'Элитный энергетический модуль'},
-  {id:'arcpulse',name:'ARC PULSE',icon:'⚡',price:420,desc:'Быстрый импульс энергии'},
-  {id:'novaburst',name:'NOVA BURST',icon:'🌟',price:560,desc:'Тройной световой залп'},
-  {id:'cryowave',name:'CRYO WAVE',icon:'❄️',price:620,desc:'Холодная волна энергии'},
-  {id:'prismray',name:'PRISM RAY',icon:'💎',price:740,desc:'Пронзающий луч-призма'},
-  {id:'sunflare',name:'SUN FLARE',icon:'☀️',price:880,desc:'Солнечный энергетический импульс'},
-  {id:'shadowbyte',name:'SHADOW BYTE',icon:'🖤',price:960,desc:'Компактный теневой разряд'},
-  {id:'stormcall',name:'STORM CALL',icon:'🌩️',price:1080,desc:'Двойной электрический импульс'},
-  {id:'echoblaster',name:'ECHO BLASTER',icon:'🔊',price:1160,desc:'Резонансная волна'},
-  {id:'starfall',name:'STARFALL',icon:'☄️',price:1280,desc:'Звёздный заряд'},
-  {id:'fluxdriver',name:'FLUX DRIVER',icon:'🧲',price:1380,desc:'Сфокусированный поток'},
-  {id:'auroracore',name:'AURORA CORE',icon:'🌈',price:1480,desc:'Переливающийся импульс'},
-  {id:'meteorix',name:'METEORIX',icon:'🪐',price:1720,desc:'Тяжёлый игровой энергетический заряд'},
-  {id:'quantumarc',name:'QUANTUM ARC',icon:'🌀',price:1950,desc:'Квантовый дуговой импульс'},
-  {id:'ghostprotocol',name:'NC-Ø GHOST PROTOCOL',icon:'👁️',price:0,desc:'Секретная коллекционная награда — открывается пасхалкой'},
-  {id:'lumenrift',name:'LUMEN RIFT',icon:'✨',price:1850,desc:'Световой разлом с пробивающим импульсом'}
+  {id:'voidreaper',name:'VOID REAPER',icon:'🌌',price:2200,desc:'Элитное оружие с огромным уроном'}
 ];
 
 async function openWeaponShop() {
@@ -778,10 +580,10 @@ async function openWeaponShop() {
     const owned = new Set(myUser.owned_weapons || ['pistol']);
     UI.weaponShopList.innerHTML = WEAPON_CATALOG.map(w => {
       const has = owned.has(w.id), equipped = myUser.equipped_weapon === w.id;
-      const action = has ? (equipped ? 'ЭКИПИРОВАНО' : 'ЭКИПИРОВАТЬ') : (w.id==='ghostprotocol' ? 'СЕКРЕТНАЯ ПАСХАЛКА' : ('КУПИТЬ · 💎 ' + w.price));
+      const action = has ? (equipped ? 'ЭКИПИРОВАНО' : 'ЭКИПИРОВАТЬ') : ('КУПИТЬ · 💎 ' + w.price);
       return `<div style="border:1px solid ${equipped?'#00ff88':'#8b35ff'};border-radius:12px;padding:12px;background:linear-gradient(110deg,#09091b,#15102c);box-shadow:0 0 12px ${equipped?'#00ff8844':'#8b35ff33'};display:flex;gap:10px;align-items:center;">
         <div style="font-size:30px;width:42px;text-align:center;">${w.icon}</div><div style="flex:1;min-width:0;"><b style="color:#fff;">${w.name}</b><div style="font-size:12px;color:#aab;">${w.desc}</div></div>
-        <button class="btn" style="font-size:11px;padding:9px 10px;margin:0;white-space:nowrap;${equipped?'border-color:#00ff88;color:#00ff88;':''}" ${(equipped || (!has && w.id==='ghostprotocol'))?'disabled':''} onclick="weaponShopAction('${w.id}')">${action}</button></div>`;
+        <button class="btn" style="font-size:11px;padding:9px 10px;margin:0;white-space:nowrap;${equipped?'border-color:#00ff88;color:#00ff88;':''}" ${equipped?'disabled':''} onclick="weaponShopAction('${w.id}')">${action}</button></div>`;
     }).join('');
   } catch(e) { UI.weaponShopList.innerHTML = '<div style="color:#ff5577;text-align:center;padding:20px;">' + e.message + '<br>Проверь, что серверный патч магазина установлен.</div>'; }
 }
@@ -802,112 +604,50 @@ window.weaponShopAction = async function(id) {
 UI.weaponShopBtn.addEventListener('click', openWeaponShop);
 UI.closeWeaponShopBtn.addEventListener('click', () => { UI.weaponShopOverlay.classList.remove('show'); UI.menu.classList.add('show'); });
 
-
-// ===== GOLD STORE UI =====
-let goldShopData=null, goldShopTab='all';
-const goldShopNames={weapon_skin:'Скины оружия',armor_skin:'Скины брони',profile:'Профили',title:'Титулы',exclusive:'Эксклюзивы'};
-const goldShopRarity={common:'ОБЫЧНЫЙ',rare:'РЕДКИЙ',epic:'ЭПИЧЕСКИЙ',legendary:'ЛЕГЕНДАРНЫЙ'};
-function goldShopEscape(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-async function goldShopRequest(path,body={}){const r=await fetch(SERVER_URL+path,{method:body&&Object.keys(body).length?'POST':'GET',headers:{'Content-Type':'application/json','Authorization':'Bearer '+authToken},...(body&&Object.keys(body).length?{body:JSON.stringify({...body,token:authToken})}:{})});const d=await r.json();if(!r.ok||d.error)throw new Error(d.error||'Ошибка магазина');return d;}
-async function openGoldStore(tab='all'){
- if(!authToken||!myUser)return alert('Сначала войди в аккаунт');
- goldShopTab=tab;UI.menu.classList.remove('show');UI.goldShopOverlay.classList.add('show');UI.goldShopList.innerHTML='<div style="color:#ffd700;text-align:center;padding:25px;">ЗАГРУЗКА GOLD STORE...</div>';
- try{goldShopData=await goldShopRequest('/api/gold-shop');myUser.gold=goldShopData.gold;refreshGoldBalance(goldShopData.gold);renderGoldStore();}
- catch(e){UI.goldShopList.innerHTML='<div style="color:#ff6688;padding:20px;">'+goldShopEscape(e.message)+'</div>';}
-}
-function renderGoldStore(){
- if(!goldShopData)return;UI.goldShopBalance.textContent='🪙 GOLD: '+goldShopData.gold;
- document.querySelectorAll('#goldShopTabs [data-gold-tab]').forEach(b=>{const active=b.dataset.goldTab===goldShopTab;b.style.borderColor=active?'#ffd700':'#555';b.style.color=active?'#ffd700':'#ddd';});
- const owned=new Set(goldShopData.owned||[]),equipped=new Map((goldShopData.equipped||[]).map(x=>[x.category,x.item_id]));let cards=[];
- const card=(item,inventory=false)=>{const has=owned.has(item.id),on=equipped.get(item.category)===item.id;return `<div style="border:1px solid ${on?'#00ff88':'#8056c9'};border-radius:12px;padding:12px;background:linear-gradient(130deg,#09091b,#17102b);display:flex;flex-direction:column;gap:8px;min-height:145px;"><div style="display:flex;justify-content:space-between;gap:8px;"><b style="color:#fff;">${goldShopEscape(item.name)}</b><span style="font-size:10px;color:#ffd700;">${goldShopEscape(goldShopRarity[item.rarity]||'')}</span></div><div style="font-size:12px;color:#aab;flex:1;">${goldShopEscape(item.description||goldShopNames[item.category]||'Косметический предмет')}</div><div style="font-size:12px;color:#ffd700;">${Number(item.price)||0} GOLD</div>${has?`<button class="btn" style="margin:0;border-color:${on?'#00ff88':'#65eaff'};color:${on?'#00ff88':'#65eaff'};" ${on?'disabled':''} onclick="goldShopEquip('${goldShopEscape(item.id)}')">${on?'ЭКИПИРОВАНО':'ЭКИПИРОВАТЬ'}</button>`:`<button class="btn gold" style="margin:0;" onclick="goldShopBuy('${goldShopEscape(item.id)}')">КУПИТЬ</button>`}</div>`;};
- if(goldShopTab==='crates'){
-  cards=(goldShopData.crates||[]).map(c=>`<div style="border:1px solid #ffd700;border-radius:12px;padding:14px;background:linear-gradient(130deg,#17102b,#09091b);display:flex;flex-direction:column;gap:10px;"><div style="font-size:32px;text-align:center;">🎁</div><b style="color:#ffd700;text-align:center;">${goldShopEscape(c.name)}</b><div style="font-size:12px;color:#bbc;text-align:center;">Случайный косметический предмет. Дубликат компенсируется 15 GOLD.</div><div style="color:#ffd700;text-align:center;">${c.price} GOLD</div><button class="btn gold" onclick="goldShopOpenCrate('${goldShopEscape(c.id)}')">ОТКРЫТЬ</button></div>`);
- }else if(goldShopTab==='inventory'){
-  cards=goldShopData.items.filter(i=>owned.has(i.id)).map(i=>card(i,true));
-  if(!cards.length)cards=['<div style="color:#aaa;text-align:center;padding:25px;">Инвентарь пока пуст. Загляни в магазин!</div>'];
- }else{
-  cards=goldShopData.items.filter(i=>goldShopTab==='all'||i.category===goldShopTab).map(i=>card(i));
-  if(!cards.length)cards=['<div style="color:#aaa;text-align:center;padding:25px;">В этой категории пока нет товаров.</div>'];
- }
- UI.goldShopList.innerHTML=cards.join('');
-}
-window.goldShopBuy=async function(id){try{const d=await goldShopRequest('/api/gold-shop/buy',{itemId:id});UI.goldShopMessage.textContent='✅ Куплено: '+d.item.name;await openGoldStore(goldShopTab);}catch(e){UI.goldShopMessage.textContent='❌ '+e.message;}};
-window.goldShopEquip=async function(id){try{await goldShopRequest('/api/gold-shop/equip',{itemId:id});UI.goldShopMessage.textContent='✅ Предмет экипирован';await openGoldStore(goldShopTab);}catch(e){UI.goldShopMessage.textContent='❌ '+e.message;}};
-window.goldShopOpenCrate=async function(id){if(!confirm('Открыть контейнер? GOLD будет списана.'))return;try{const d=await goldShopRequest('/api/gold-shop/open-crate',{crateId:id});UI.goldShopMessage.textContent=d.duplicate?'Дубликат: '+d.item.name+' · компенсация +'+d.refund+' GOLD':'🎉 Выпало: '+d.item.name;await openGoldStore('crates');}catch(e){UI.goldShopMessage.textContent='❌ '+e.message;}};
-UI.goldShopBtn.addEventListener('click',()=>openGoldStore());
-UI.goldShopCloseBtn.addEventListener('click',()=>{UI.goldShopOverlay.classList.remove('show');UI.menu.classList.add('show');});
-document.querySelectorAll('#goldShopTabs [data-gold-tab]').forEach(b=>b.addEventListener('click',()=>{goldShopTab=b.dataset.goldTab;renderGoldStore();}));
-
-
 UI.promoBtn.addEventListener('click', () => { UI.menu.classList.remove('show'); UI.promoOverlay.classList.add('show'); });
 UI.closePromoBtn.addEventListener('click', () => { UI.promoOverlay.classList.remove('show'); UI.menu.classList.add('show'); });
 UI.activatePromoBtn.addEventListener('click', async () => {
   const code = UI.promoInput.value.trim().toUpperCase();
   if (!code) return alert('Введи код!');
-  const res = await fetch(SERVER_URL + '/api/gold/activate-promo', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + authToken }, body: JSON.stringify({ code }) });
+  const res = await fetch(SERVER_URL + '/api/activate_promo', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: authToken, code }) });
   const data = await res.json();
   if (data.error) alert('❌ ' + data.error);
-  else { refreshGoldBalance(data.gold); alert('🎉 Промокод активирован! +' + data.earned + ' GOLD'); UI.promoInput.value = ''; UI.promoOverlay.classList.remove('show'); UI.menu.classList.add('show'); }
+  else { alert('🎉 Промокод активирован! +' + data.crystals + ' 💎'); myUser.crystals = data.newBalance; UI.promoInput.value = ''; UI.promoOverlay.classList.remove('show'); UI.menu.classList.add('show'); }
 });
 
 UI.imbaBtn.addEventListener('click', () => { G.isImba = !G.isImba; if (G.isImba) { UI.imbaBtn.textContent = 'ИМБА ВКЛЮЧЕНА (1000HP)'; UI.imbaBtn.style.color = '#00ff00'; UI.imbaBtn.style.borderColor = '#00ff00'; } else { UI.imbaBtn.textContent = 'ВКЛЮЧИТЬ ИМБУ (ЧИТ)'; UI.imbaBtn.style.color = '#ff0055'; UI.imbaBtn.style.borderColor = '#ff0055'; } });
 
 UI.consoleBtn.addEventListener('click', () => { UI.menu.classList.remove('show'); UI.consoleOverlay.classList.add('show'); UI.consoleLog.innerHTML = '> Консоль готова. Введи /help для списка команд.\n'; });
 UI.closeConsoleBtn.addEventListener('click', () => { UI.consoleOverlay.classList.remove('show'); UI.menu.classList.add('show'); });
-UI.consoleInput.addEventListener('keydown', async (e) => {
-  if (e.key !== 'Enter' || !e.target.value.trim()) return;
-  const cmd=e.target.value.trim(); UI.consoleLog.innerHTML += '> '+cmd+'\n'; e.target.value='';
-  const args=cmd.split(/\s+/); const command=args[0].toLowerCase();
-  const log=(msg)=>{UI.consoleLog.innerHTML+=msg+'\n';UI.consoleLog.scrollTop=UI.consoleLog.scrollHeight;};
-  const post=async(path,body={})=>{const r=await fetch(SERVER_URL+path,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+authToken},body:JSON.stringify({...body,token:authToken})});return r.json();};
-  try {
-    if(command==='/crystals'){
-      const target=args[1],amount=Number(args[2]); if(!target||!Number.isInteger(amount)||amount<=0)return log('❌ /crystals <ник> <кол-во>');
-      const d=await post('/api/admin/crystals',{target,amount});log(d.error?'❌ '+d.error:'✅ '+target+' получил '+amount+' 💎');
-    } else if(command==='/role'){
-      const target=args[1],role=args[2];if(!target||!role)return log('❌ /role <ник> <роль>');
-      const d=await post('/api/admin/role',{target,role});log(d.error?'❌ '+d.error:'✅ '+target+' теперь '+role);
-    } else if(command==='/createpromo'){
-      const amount=Number(args[1]);if(!Number.isInteger(amount)||amount<=0)return log('❌ /createpromo <кол-во кристаллов>');
-      const d=await post('/api/admin/createpromo',{amount});log(d.error?'❌ '+d.error:'✅ Старый промокод: '+d.code+' ('+amount+' 💎)');
-    } else if(command==='/deletecode'){
-      const code=args[1];if(!code)return log('❌ /deletecode <КОД>');
-      const d=await post('/api/admin/deletepromo',{code});log(d.error?'❌ '+d.error:'✅ Кристальный промокод '+code+' удалён');
-    } else if(command==='/promogold'){
-      const action=(args[1]||'').toLowerCase();
-      if(action==='create'){
-        const name=args[2],amount=Number(args[3]),maxUses=Number(args[4]);
-        if(!name||!Number.isInteger(amount)||!Number.isInteger(maxUses))return log('❌ /promogold create <название> <кол-во_GOLD> <лимит>');
-        const d=await post('/api/admin/gold-promo',{name,amount,maxUses});log(d.error?'❌ '+d.error:'✅ GOLD-промокод '+d.code+' создан: '+d.amount+' GOLD, использований: '+d.maxUses);
-      } else if(action==='list'){
-        const d=await post('/api/admin/gold-promo/list');if(d.error)return log('❌ '+d.error);
-        if(!d.promos?.length)return log('📭 GOLD-промокодов пока нет');
-        d.promos.forEach(p=>log('🎟 '+p.code+' — '+p.amount+' GOLD | '+p.uses+'/'+p.maxUses));
-      } else if(action==='info'){
-        const name=args[2];if(!name)return log('❌ /promogold info <название>');
-        const d=await post('/api/admin/gold-promo/info',{name});if(d.error)return log('❌ '+d.error);const p=d.promo;log('ℹ️ '+p.code+': '+p.amount+' GOLD, использовано '+p.uses+' из '+p.maxUses);
-      } else if(action==='delete'){
-        const name=args[2];if(!name)return log('❌ /promogold delete <название>');
-        const d=await post('/api/admin/gold-promo/delete',{name});log(d.error?'❌ '+d.error:'🗑 GOLD-промокод '+name.toUpperCase()+' удалён');
-      } else log('📋 /promogold create <название> <GOLD> <лимит> | list | info <название> | delete <название>');
-    } else if(command==='/shopadmin'){
-      const action=(args[1]||'').toLowerCase();
-      if(action==='add'){
-        const [id,name,price,category,rarity]=args.slice(2);if(!id||!name||!price||!category||!rarity)return log('❌ /shopadmin add <id> <name> <price> <category> <rarity>');
-        const d=await post('/api/admin/shop/add',{id,name,price:Number(price),category,rarity,description:name});log(d.error?'❌ '+d.error:'✅ Товар '+id+' добавлен');
-      }else if(action==='remove'){
-        const id=args[2];if(!id)return log('❌ /shopadmin remove <id>');const d=await post('/api/admin/shop/remove',{id});log(d.error?'❌ '+d.error:'🗑 Товар '+id+' скрыт из магазина');
-      }else if(action==='price'){
-        const id=args[2],price=Number(args[3]);if(!id||!Number.isInteger(price))return log('❌ /shopadmin price <id> <цена>');const d=await post('/api/admin/shop/price',{id,price});log(d.error?'❌ '+d.error:'✅ Цена '+id+' изменена на '+price+' GOLD');
-      }else if(action==='list'){
-        const d=await post('/api/admin/shop/list');if(d.error)return log('❌ '+d.error);d.items.forEach(i=>log((i.active?'🟢':'⚫')+' '+i.id+' | '+i.name+' | '+i.price+' GOLD | '+i.category+' | '+i.rarity));
-      }else log('📋 /shopadmin add <id> <name> <price> <category> <rarity> | remove <id> | price <id> <цена> | list');
-    } else if(command==='/help'){
-      log('📋 /crystals <ник> <кол-во> | /role <ник> <роль> | /createpromo <кристаллы> | /deletecode <код>');
-      log('🛒 /shopadmin add <id> <name> <price> <category> <rarity> | remove <id> | price <id> <цена> | list');
-      log('🪙 GOLD: /promogold create <название> <GOLD> <лимит> | /promogold list | /promogold info <название> | /promogold delete <название>');
-    } else log('❌ Неизвестная команда. Введи /help');
-  } catch(err){log('❌ Ошибка запроса: '+err.message);}
+UI.consoleInput.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && e.target.value.trim()) {
+    const cmd = e.target.value.trim(); UI.consoleLog.innerHTML += '> ' + cmd + '\n'; e.target.value = '';
+    const args = cmd.split(' '); const command = args[0].toLowerCase();
+    
+    if (command === '/crystals') {
+      const target = args[1]; const amount = parseInt(args[2]);
+      if (!target || isNaN(amount)) { UI.consoleLog.innerHTML += '❌ Используй: /crystals <ник> <кол-во>\n'; } 
+      else { fetch(SERVER_URL + '/api/admin/crystals', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: authToken, target, amount }) }).then(res => res.json()).then(data => { if (data.error) UI.consoleLog.innerHTML += '❌ ' + data.error + '\n'; else UI.consoleLog.innerHTML += '✅ ' + target + ' получил ' + amount + ' 💎\n'; }); }
+    } 
+    else if (command === '/role') {
+      const target = args[1]; const role = args[2];
+      if (!target || !role) { UI.consoleLog.innerHTML += '❌ Используй: /role <ник> <роль>\n'; } 
+      else { fetch(SERVER_URL + '/api/admin/role', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: authToken, target, role }) }).then(res => res.json()).then(data => { if (data.error) UI.consoleLog.innerHTML += '❌ ' + data.error + '\n'; else UI.consoleLog.innerHTML += '✅ ' + target + ' теперь ' + role + '\n'; }); }
+    } 
+    else if (command === '/createpromo') {
+      const amount = parseInt(args[1]);
+      if (isNaN(amount) || amount <= 0) { UI.consoleLog.innerHTML += '❌ Используй: /createpromo <кол-во кристаллов>\n'; } 
+      else { fetch(SERVER_URL + '/api/admin/createpromo', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: authToken, amount }) }).then(res => res.json()).then(data => { if (data.error) UI.consoleLog.innerHTML += '❌ ' + data.error + '\n'; else UI.consoleLog.innerHTML += '✅ Промокод создан: ' + data.code + ' (дает ' + amount + ' 💎)\n'; }); }
+    } 
+    else if (command === '/deletecode') {
+      const codeToDelete = args[1];
+      if (!codeToDelete) { UI.consoleLog.innerHTML += '❌ Используй: /deletecode <КОД>\n'; } 
+      else { fetch(SERVER_URL + '/api/admin/deletepromo', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: authToken, code: codeToDelete }) }).then(res => res.json()).then(data => { if (data.error) UI.consoleLog.innerHTML += '❌ ' + data.error + '\n'; else UI.consoleLog.innerHTML += '✅ Промокод ' + codeToDelete + ' удален!\n'; }); }
+    } 
+    else if (command === '/help') { UI.consoleLog.innerHTML += '📋 Команды: /crystals <ник> <кол-во>, /role <ник> <роль>, /createpromo <кол-во>, /deletecode <КОД>\n'; } 
+    else { UI.consoleLog.innerHTML += '❌ Неизвестная команда. Введи /help\n'; }
+    UI.consoleLog.scrollTop = UI.consoleLog.scrollHeight;
+  }
 });
 
 UI.pauseBtn.addEventListener('click', () => { if (G.state === 'playing') { G.state = 'paused'; UI.pauseOverlay.classList.add('show'); UI.pauseBtn.textContent = '▶'; stick.dx = 0; stick.dy = 0; hideStick(); } else if (G.state === 'paused') { G.state = 'playing'; UI.pauseOverlay.classList.remove('show'); UI.pauseBtn.textContent = '⏸'; } });
@@ -940,29 +680,6 @@ UI.exitToMenuBtn.addEventListener('click', () => { location.reload(); });functio
 }
 
 const stick = { active:false, id:null, baseX:0, baseY:0, dx:0, dy:0, maxDist:60 };
-// Desktop controls: WASD / arrows, mouse aim + left click, R swaps weapon.
-const pcKeys = Object.create(null);
-let pcMouseX = 0, pcMouseY = 0, pcMouseInside = false;
-const isTypingTarget = el => el && (el.isContentEditable || /INPUT|TEXTAREA|SELECT/.test(el.tagName));
-window.addEventListener('keydown', e => {
-  if (isTypingTarget(e.target)) return;
-  const k = e.key.toLowerCase();
-  if (['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright',' '].includes(k)) e.preventDefault();
-  pcKeys[k] = true;
-  if (k === 'r' && !e.repeat && G.state === 'playing') swapWeapon();
-  if (k === 'escape' && G.state === 'playing') UI.pauseBtn.click();
-});
-window.addEventListener('keyup', e => { pcKeys[e.key.toLowerCase()] = false; });
-window.addEventListener('blur', () => { for (const k in pcKeys) pcKeys[k] = false; if (G.player) G.player.firing = false; });
-canvas.addEventListener('mousemove', e => {
-  const rect = canvas.getBoundingClientRect();
-  pcMouseX = e.clientX - rect.left; pcMouseY = e.clientY - rect.top; pcMouseInside = true;
-});
-canvas.addEventListener('mouseleave', () => { pcMouseInside = false; });
-canvas.addEventListener('mousedown', e => {
-  if (e.button === 0 && G.state === 'playing' && G.player) { G.player.firing = true; e.preventDefault(); }
-});
-window.addEventListener('mouseup', e => { if (e.button === 0 && G.player) G.player.firing = false; });
 function showStick(x,y){ UI.stickBase.style.display='block'; UI.stickKnob.style.display='block'; UI.stickBase.style.left=(x-60)+'px'; UI.stickBase.style.top=(y-60)+'px'; UI.stickKnob.style.left=(x-25)+'px'; UI.stickKnob.style.top=(y-25)+'px'; }
 function moveKnob(x,y){ UI.stickKnob.style.left=(x-25)+'px'; UI.stickKnob.style.top=(y-25)+'px'; }
 function hideStick(){ UI.stickBase.style.display='none'; UI.stickKnob.style.display='none'; }
@@ -1002,14 +719,6 @@ function renderPlayers(players) { UI.playersList.innerHTML = '<b>Игроки ('
 function updatePlayer(dt) {
   const p = G.player; if (!p) return;
   let mx = stick.dx, my = stick.dy;
-  if (window.matchMedia('(pointer: fine)').matches) {
-    mx = (pcKeys['d'] || pcKeys['arrowright'] ? 1 : 0) - (pcKeys['a'] || pcKeys['arrowleft'] ? 1 : 0);
-    my = (pcKeys['s'] || pcKeys['arrowdown'] ? 1 : 0) - (pcKeys['w'] || pcKeys['arrowup'] ? 1 : 0);
-    if (pcMouseInside) {
-      const worldX = pcMouseX + Camera.x, worldY = pcMouseY + Camera.y;
-      p.aimAngle = Math.atan2(worldY - p.y, worldX - p.x);
-    }
-  }
   const ml = Math.hypot(mx, my); if (ml > 1) { mx /= ml; my /= ml; }
   
   p.x += mx * p.speed * p.speedMul * dt; 
@@ -1134,7 +843,7 @@ function killEnemy(e) {
   shake(e.boss?10:2);
   const coins = Math.ceil(e.coin * (G.player ? G.player.coinMul : 1));
   for (let i=0; i<coins; i++) G.coins.push({ x: e.x+rand(-15,15), y: e.y+rand(-15,15), vx: rand(-60,60), vy: rand(-60,60), r: 6, life: 15 });
-  if (e.boss) { spawnDrop(e.x, e.y, 'medkit'); spawnDrop(e.x+30, e.y, 'triple'); if(authToken){fetch(SERVER_URL+'/api/gold/boss-reward',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+authToken},body:'{}'}).then(r=>r.json()).then(d=>{if(d.success){refreshGoldBalance(d.gold);spawnFloatText(W/2,H/2-95,'+'+d.earned+' GOLD','#ffd700');}}).catch(()=>{});} }
+  if (e.boss) { spawnDrop(e.x, e.y, 'medkit'); spawnDrop(e.x+30, e.y, 'triple'); }
   else if (Math.random() < 0.12) spawnDrop(e.x, e.y, pick(['medkit','speed','triple','bomb']));
   G.score += e.score; updateHUD();
 }
@@ -1683,7 +1392,7 @@ document.getElementById('leaderboardCloseBtn').addEventListener('click',()=>clos
 
 // Пасхалка: семь нажатий по заголовку открывают секретный скин и карту Eclipse.
 const titleNode515=document.getElementById('welcomeText');
-if(titleNode515)titleNode515.addEventListener('click',()=>{titleTaps515++;clearTimeout(titleTapTimer515);titleTapTimer515=setTimeout(()=>titleTaps515=0,2500);if(titleTaps515>=7){titleTaps515=0;jsonFetch515('/api/easteregg','POST',{code:'NEON777'}).then(d=>{myUser={...myUser,...d.user};document.getElementById('mapEclipse').style.display='block';localStorage.setItem('neon_eclipse_unlocked','1');alert(d.already?'Секрет уже открыт!':'ПАСХАЛКА НАЙДЕНА! СКИН GLITCH, КАРТА ECLIPSE И NC-Ø GHOST PROTOCOL ОТКРЫТЫ!');}).catch(e=>alert(e.message));}});
+if(titleNode515)titleNode515.addEventListener('click',()=>{titleTaps515++;clearTimeout(titleTapTimer515);titleTapTimer515=setTimeout(()=>titleTaps515=0,2500);if(titleTaps515>=7){titleTaps515=0;jsonFetch515('/api/easteregg','POST',{code:'NEON777'}).then(d=>{myUser={...myUser,...d.user};document.getElementById('mapEclipse').style.display='block';localStorage.setItem('neon_eclipse_unlocked','1');alert(d.already?'Секрет уже открыт!':'ПАСХАЛКА НАЙДЕНА! СКИН GLITCH И КАРТА ECLIPSE ОТКРЫТЫ!');}).catch(e=>alert(e.message));}});
 if(localStorage.getItem('neon_eclipse_unlocked')==='1')document.getElementById('mapEclipse').style.display='block';
 
 // Multiplayer 2.0: до шести участников, две команды и отображение всех союзников.
@@ -1761,10 +1470,8 @@ render=function(){
  function mapLabel(id){const x=mapList.find(m=>m[0]===id);return x?x[1]:id;}
  function updateSelection(){
   mapsBox.querySelectorAll('[data-map]').forEach(b=>b.classList.toggle('selected',b.dataset.map===selectedMap));
-  const hasActiveRaid=!!(raidData&&raidData.activeRaid);
-  startBtn.disabled=!selectedMap||starting||hasActiveRaid;
-  if(hasActiveRaid&&!starting){message.textContent='У ТЕБЯ УЖЕ ЕСТЬ АКТИВНЫЙ РЕЙД. Вернись в него или заверши его.';message.style.color='#ffcf70';}
-  else if(selectedMap&&!starting){message.textContent='ВЫБРАНА КАРТА: '+mapLabel(selectedMap)+' · Нажми «НАЧАТЬ РЕЙД»';message.style.color='#b9f4ff';}
+  startBtn.disabled=!selectedMap||starting;
+  if(selectedMap&&!starting)message.textContent='ВЫБРАНА КАРТА: '+mapLabel(selectedMap)+' · Нажми «НАЧАТЬ РЕЙД»';
  }
  function renderMaps(maps){
   mapsBox.innerHTML=mapList.map(([id,label,radiation,unlock])=>{const m=maps&&maps[id]||{};const req=m.unlock||unlock;const rad=m.radiation===undefined?radiation:m.radiation;return `<button type="button" class="btn${selectedMap===id?' selected':''}" data-map="${id}" style="${rad?'border-color:#ffcf43;color:#ffe27c':''}">${label}<br><small>${rad?'ДОСТУП: БРОНЯ V+':'БЕЗ РАДИАЦИИ'} · ${req>1?'С 8 УРОВНЯ':'ОТКРЫТА'}</small></button>`;}).join('');
@@ -1788,15 +1495,10 @@ render=function(){
   starting=true;startBtn.disabled=true;message.style.color='#b9f4ff';message.textContent='ПОДГОТОВКА РЕЙДА...';
   try{
    const d=await jsonFetch515('/api/raid/enter','POST',{mapId:selectedMap});
-   if(!d||!d.raidId||!d.map)throw new Error('Сервер вернул неполные данные рейда.');
+   message.textContent='РЕЙД СОЗДАН: '+d.map.name+' · БРОНЯ '+d.armor;message.style.color='#7cffb2';
    if(raidData)raidData.activeRaid={id:d.raidId,map_id:selectedMap};
-   // Сервер подтвердил создание рейда: закрываем меню и запускаем игровой цикл.
-   window.currentFrostRaid={id:d.raidId,mapId:selectedMap,mapName:d.map.name,armor:d.armor};
-   overlay.classList.remove('show');
-   G.isFrostRaid=true;
-   startGame();
   }catch(e){message.textContent=e.message;message.style.color='#ff7272';}
-  finally{starting=false;startBtn.disabled=!selectedMap||!!(raidData&&raidData.activeRaid);}
+  finally{starting=false;startBtn.disabled=!selectedMap;}
  });
  document.getElementById('frostRaidOpenBtn').addEventListener('click',()=>{UI.menu.classList.remove('show');overlay.classList.add('show');selectedMap=null;renderMaps(raidData&&raidData.maps);updateSelection();refresh();});
  document.getElementById('raidCloseBtn').addEventListener('click',()=>{overlay.classList.remove('show');UI.menu.classList.add('show');});
