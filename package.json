@@ -10,7 +10,7 @@
     "productName": "NEON ULTRA",
     "directories": { "output": "dist" },
     "files": ["main.js", "game.html", "server.js", "db.js", "README_WEAPONS.txt", "package.json"],
-    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }] },
-    "nsis": { "oneClick": true, "perMachine": false, "allowToChangeInstallationDirectory": true }
-  }
+    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }] },"nsis": {
+  "allowToChangeInstallationDirectory": true
+}
 }
