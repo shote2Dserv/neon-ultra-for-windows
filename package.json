@@ -1,16 +1,45 @@
+
 {
   "name": "neon-ultra",
   "version": "1.0.0",
-  "description": "NEON ULTRA desktop game",
+  "description": "NEON ULTRA",
   "main": "main.js",
-  "scripts": { "start": "electron .", "build:win": "electron-builder --win nsis" },
-  "devDependencies": { "electron": "^39.2.0", "electron-builder": "^26.0.12" },
+  "author": "NEON ULTRA",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "39.2.0",
+    "electron-builder": "26.0.12"
+  },
   "build": {
     "appId": "com.neonultra.game",
     "productName": "NEON ULTRA",
-    "directories": { "output": "dist" },
-    "files": ["main.js", "game.html", "server.js", "db.js", "README_WEAPONS.txt", "package.json"],
-    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }] },"nsis": {
-  "allowToChangeInstallationDirectory": true
-}
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "game.html",
+      "server.js",
+      "db.js",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
 }
