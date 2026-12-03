@@ -1828,9 +1828,8 @@ document.getElementById('downloadDbBtn')?.addEventListener('click', async () => 
   finally { btn.disabled = false; btn.textContent = oldText; }
 });
 </script>
-</body>
-</html>
 
+<script>
 // ===== DUEL RANKED CLIENT =====
 (()=>{
  const overlay=document.getElementById('duelsOverlay');
@@ -1862,4 +1861,6 @@ document.getElementById('downloadDbBtn')?.addEventListener('click', async () => 
  document.getElementById('duelWonBtn').addEventListener('click',()=>window.reportDuelWinner(true));
  document.getElementById('duelLostBtn').addEventListener('click',()=>window.reportDuelWinner(false));
 })();
-
+</script>
+</body>
+</html>
