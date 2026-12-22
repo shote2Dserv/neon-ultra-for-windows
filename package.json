@@ -1,45 +1,18 @@
-
 {
-  "name": "neon-ultra",
-  "version": "1.0.0",
-  "description": "NEON ULTRA",
-  "main": "main.js",
-  "author": "NEON ULTRA",
-  "license": "UNLICENSED",
+  "name": "neon-ultra-duel-ranked",
+  "version": "5.17.1-voice",
+  "description": "NEON ULTRA backend with NUVD registration screening",
+  "main": "server.js",
   "scripts": {
-    "start": "electron .",
-    "build:win": "electron-builder --win nsis --publish never"
+    "start": "node server.js"
   },
-  "devDependencies": {
-    "electron": "39.2.0",
-    "electron-builder": "26.0.12"
-  },
-  "build": {
-    "appId": "com.neonultra.game",
-    "productName": "NEON ULTRA",
-    "directories": {
-      "output": "dist"
-    },
-    "files": [
-      "main.js",
-      "game.html",
-      "server.js",
-      "db.js",
-      "package.json"
-    ],
-    "win": {
-      "target": [
-        {
-          "target": "nsis",
-          "arch": ["x64"]
-        }
-      ]
-    },
-    "nsis": {
-      "oneClick": false,
-      "allowToChangeInstallationDirectory": true,
-      "createDesktopShortcut": true,
-      "createStartMenuShortcut": true
-    }
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^11.7.0",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.13.1",
+    "socket.io": "^4.8.1",
+    "livekit-server-sdk": "^2.15.6"
   }
 }
